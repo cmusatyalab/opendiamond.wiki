@@ -1,4 +1,5 @@
-# Scope server setup
+# ScopeServerSetup
+# Setting up a Diamond scope server
 
 1. [Install and configure Django](http://docs.djangoproject.com/en/1.3/topics/install/) 1.3 or above.
 

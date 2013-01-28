@@ -1,4 +1,4 @@
-# ImageJ macros
+# ImageJMacros
 
 This is a short document explaining how to write an ImageJ macro for Diamond.
 

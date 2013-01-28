@@ -1,4 +1,5 @@
-# Diamond server setup
+# DiamondServerSetup
+# Setting up a Diamond server
 
 1. Install and start [Redis](http://redis.io/)
 

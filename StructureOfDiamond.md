@@ -1,4 +1,6 @@
-# Structure of Diamond
+# StructureOfDiamond
+
+# Terminology
 <dl>
 <dt>searchlet
 <dd>A collection of executable code and parameters to be executed on one or more Diamond servers.  A searchlet processes each of a series of objects and makes pass/drop decisions on each of them.

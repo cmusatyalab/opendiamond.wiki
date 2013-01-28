@@ -1,3 +1,4 @@
+# FilterProtocol
 # Filter protocol
 
 Simple protocol based on stdin and stdout.  Filter executable will execute against objects passed into stdin after an initialization phase.  The filter requests/pulls objects and does not manage its own queue.  In addition, it must be initialized.

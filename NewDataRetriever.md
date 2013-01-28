@@ -1,4 +1,5 @@
-# Writing a new dataretriever
+# NewDataRetriever
+# Adding a new dataretriever source
 
 In order to search a data set, OpenDiamond uses source-specific dataretrievers to access the relevant objects. The following is a step-by-step example of adding a new data source so that we can search images directly from Flickr. Although the implementation here will be in Python, a dataretriever is a very simple HTTP server that could have been implemented in many different languages.
 

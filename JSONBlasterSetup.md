@@ -1,4 +1,5 @@
-# JSON Blaster setup
+# JSONBlasterSetup
+# Setting up a JSON Blaster
 
 1. Install opendiamond.
   - If installing from source, you will need Tornado, SockJS-tornado, the Python Imaging Library, python-dateutil, python-magic, simplejson, M2Crypto, PycURL, validictory, and TCP Wrappers.
