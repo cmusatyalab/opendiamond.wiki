@@ -1,4 +1,7 @@
-# Some things to start
+# Home
+
+# OpenDiamond documentation
+
  - [[Diamond server setup|DiamondServerSetup]]
  - [[JSON Blaster setup|JSONBlasterSetup]]
  - [[Scope server setup|ScopeServerSetup]]
@@ -9,8 +12,7 @@
  - [Bundle manifest documentation](http://diamond.cs.cmu.edu/xmlns/opendiamond/bundle-1)
  - [Protocol documentation](http://diamond.cs.cmu.edu/diamond-protocol.html)
 
-# Diamond development
-Diamond source code repositories and bug trackers are hosted on [GitHub](https://github.com/).
+# Diamond development repositories
 
 ## OpenDiamond
  - [OpenDiamond](https://github.com/cmusatyalab/opendiamond)
