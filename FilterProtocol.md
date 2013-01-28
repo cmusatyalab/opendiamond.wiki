@@ -1,3 +1,5 @@
+# Filter protocol
+
 Simple protocol based on stdin and stdout.  Filter executable will execute against objects passed into stdin after an initialization phase.  The filter requests/pulls objects and does not manage its own queue.  In addition, it must be initialized.
 
 Shutdown just means closing `stdin` and `stdout`.  The filter should exit when its stdin is closed, but in case it does not, `diamondd` will send it SIGKILL (if cgroups are configured).  `stderr` receives no special processing and may be used for printing debug messages to `diamondd`'s terminal.
@@ -46,8 +48,7 @@ it is done processing the current object.  Future attribute requests will refer 
 
 # `stdin` Protocol Messages -- To Filter
 
-**** No spaces in actual messages. No standard int sizes.[[BR]]
-**** Strings are not transmitted with '`\0`' guard.
+**No spaces in actual messages. No standard int sizes.  Strings are not transmitted with '`\0`' guard.**
 
 	
 	stdin.<blank>()
@@ -72,10 +73,8 @@ it is done processing the current object.  Future attribute requests will refer 
 
 
 # `stdout` Protocol Messages - From Filter
--------------------------------------------------------------
 
-**** No spaces in actual messages. No standard int sizes.[[BR]]
-**** Strings are not transmitted with '`\0`' guard.
+**No spaces in actual messages. No standard int sizes. Strings are not transmitted with '`\0`' guard.**
 
 	
 	stdout.<blank>()
@@ -143,32 +142,32 @@ Basically, just loop forever after initialization until either
 
 In your loop, loop over the `stdout` of the filter processing these messages and taking the following actions:
 
-1. message = `stdout.<tag>`[[BR]]
+1. message = `stdout.<tag>`
 2. `stdout.<get>`
-	a) key			= `stdout.<string>`[[BR]]
-	b) `stdin.<blank>` if no value[[BR]]
-	c) `stdin.<binary>` if value (binary = value)
+    1. key = `stdout.<string>`
+    1. `stdin.<blank>` if no value
+    1. `stdin.<binary>` if value (binary = value)
 3. `stdout.<set>`
-	a) key			= `stdout.<string>`[[BR]]
-	b) value		= `stdout.<binary>`
+    1. key = `stdout.<string>`
+    1. value = `stdout.<binary>`
 4. `stdout.<omit>`
-	a) key			= `stdout.<string>`[[BR]]
-	b) `stdin.<string>` = "true" if attribute exists[[BR]]
-	c) `stdin.<string>` = "false" if attribute does not exist
+    1. key = `stdout.<string>`
+    1. `stdin.<string>` = "true" if attribute exists
+    1. `stdin.<string>` = "false" if attribute does not exist
 5. `stdout.<sessionGet>`
-	a) variables		= `stdout.<string[]>`[[BR]]
-	b) `stdin.<double>` for all requested variables[[BR]]
-	c) `stdin.<blank>` finally
+    1. variables = `stdout.<string[]>`
+    1. `stdin.<double>` for all requested variables
+    1. `stdin.<blank>` finally
 6. `stdout.<sessionUpdate>`
-	a) variables		= `stdout.<string[]>`[[BR]]
-	b) `stdout.<double>` for all requested variables[[BR]]
-	c) `stdout.<blank>`
+    1. variables = `stdout.<string[]>`
+    1. `stdout.<double>` for all requested variables
+    1. `stdout.<blank>`
 7. `stdout.<log>`
-	a) level		= `stdout.<int>`[[BR]]
-	b) message		= `stdout.<string>`
+    1. level = `stdout.<int>`
+    1. message = `stdout.<string>`
 8. `stdout.<result>`
-	a) result		= `stdout.<int>`
-9. `stdout.<init>`[[BR]]
+    1. result = `stdout.<int>`
+9. `stdout.<init>`
 
 Each number represents messages from the filter, any `stdin` sub-messages represent acknowledgements or returns that must be sent back.
 
@@ -176,10 +175,10 @@ Each number represents messages from the filter, any `stdin` sub-messages repres
 
 Immediately after the filter starts executing, send these `stdin` messages in order.  No acknowledgements will be returned until after all have been received.
 
-1. `stdin.<int>`	-> protocol version (1)[[BR]]
-2. `stdin.<string>`	-> filter name[[BR]]
-3. `stdin.<string[]>`	-> filter arguments[[BR]]
-4. `stdin.<binary>`	-> blob[[BR]]
+1. `stdin.<int>`	-> protocol version (1)
+2. `stdin.<string>`	-> filter name
+3. `stdin.<string[]>`	-> filter arguments
+4. `stdin.<binary>`	-> blob
 
 Acknowledgement:
 

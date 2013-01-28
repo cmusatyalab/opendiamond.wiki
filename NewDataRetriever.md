@@ -1,13 +1,15 @@
-In order to search a data set, Opendiamond uses source specific data retrievers to access the relevant objects. The following is a step-by-step example of adding a new data source so that we can search images directly from Flickr. Although the implementation here will be in python, a data retriever is a very simple http server that could have been implemented in many different languages.
+# Writing a new dataretriever
+
+In order to search a data set, OpenDiamond uses source-specific dataretrievers to access the relevant objects. The following is a step-by-step example of adding a new data source so that we can search images directly from Flickr. Although the implementation here will be in Python, a dataretriever is a very simple HTTP server that could have been implemented in many different languages.
 
 # Accessing the Flickr API
 
-A data retriever will at least have to provide a _scoped_ list of objects, so this is where we will start. Well, actually we start by finding an existing python wrapper around the existing [Flickr web-services API](http://www.flickr.com/services/). A quick search gets us [Python Flickr API kit](http://stuvel.eu/projects/flickrapi) which is trivially installed with,
+A dataretriever will at least have to provide a _scoped_ list of objects, so this is where we will start. Well, actually we start by finding an existing Python wrapper around the existing [Flickr web-services API](http://www.flickr.com/services/). A quick search gets us [Python Flickr API kit](http://stuvel.eu/projects/flickrapi) which is trivially installed with:
 	
 	easy_install flickrapi
 	
 
-The hard part is mostly done as we only have to wrap a simple http server around this API,
+The hard part is mostly done as we only have to wrap a simple HTTP server around this API:
 	
 	# flickr_store.py
 	from urllib import unquote_plus
@@ -31,7 +33,7 @@ The hard part is mostly done as we only have to wrap a simple http server around
 	def FlickrListObjs(search_params):
 	  yield '<?xml version="1.0" encoding="UTF-8" ?>\n'
 	  yield '<objectlist>\n'
-	  while 1:
+	  while True:
 	    photos = flickr.photos_search(**search_params).find('photos')
 	
 	    for photo in photos.findall('photo'):
@@ -48,7 +50,7 @@ The hard part is mostly done as we only have to wrap a simple http server around
 	  yield '</objectlist>'
 	
 
-Finally we write some code to wrap this into a simple http server,
+Finally we write some code to wrap this into a simple HTTP server:
 	
 	# dataretriever.py
 	from paste import httpserver
@@ -61,7 +63,7 @@ Finally we write some code to wrap this into a simple http server,
 	httpserver.serve(app, host="127.0.0.1", port="5873")
 	
 
-At this point the data retriever is fully functional, it returns a scoped list of objects which direct adiskd to fetch the images directly from the Flickr server. We can test the resulting application as follows,
+At this point the dataretriever is fully functional, it returns a scoped list of objects which direct diamondd to fetch the images directly from the Flickr server. We can test the resulting application as follows:
 	
 	./dataretriever.py &
 	wget -O- http://localhost:5873/flickr/?tags=ibizan
@@ -69,9 +71,9 @@ At this point the data retriever is fully functional, it returns a scoped list o
 
 # Adding object attributes
 
-A disadvantage is that we are mapping object identifiers to object locations through the Flickr API even for objects that may be dropped by Diamond's result cache. Another issue is that we are unable to include additional metadata about the objects in a format that adiskd understands.
+A disadvantage is that we are mapping object identifiers to object locations through the Flickr API even for objects that may be dropped by Diamond's result cache. Another issue is that we are unable to include additional metadata about the objects in a format that diamondd understands.
 
-But our data retriever can be trivially extended to also handle the fetches for individual photos,
+But our dataretriever can be trivially extended to also handle the fetches for individual photos:
 	
 	# flickr_store.py
 	from urllib2 import urlopen
@@ -86,7 +88,7 @@ But our data retriever can be trivially extended to also handle the fetches for 
 	
 	def FlickrListObjs(search_params):
 	...
-	  while 1:
+	  while True:
 	    photos = flickr.photos_search(**search_params).find('photos')
 	
 	    for photo in photos.findall('photo'):
@@ -117,7 +119,7 @@ But our data retriever can be trivially extended to also handle the fetches for 
 	  return environ['wsgi.file_wrapper'](obj, 65536)
 	
 
-Finally we can fetch some of the additional meta-date and include it in the returned result. One thing we have to look out for is that we pass attributes to adiskd as an HTTP header, which introduces some restrictions on control characters and such so we pass the potentially UTF-8 encoded data from Flickr.getinfo through a function that agressively strips any non-ascii and control characters.
+Finally we can fetch some of the additional meta-date and include it in the returned result. One thing we have to look out for is that we pass attributes to diamondd as an HTTP header, which introduces some restrictions on control characters and such so we pass the potentially UTF-8 encoded data from Flickr.getinfo through a function that aggressively strips any non-ASCII and control characters.
 	
 	def object_app(environ, start_response):
 	...

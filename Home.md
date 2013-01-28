@@ -1,11 +1,11 @@
 # Some things to start
- - [[DiamondServerSetup]]
- - [[JSONBlasterSetup]]
- - [[ScopeServerSetup]]
- - [[DeveloperTutorial]]
- - [[DevelopingDiamondWebApps]]
- - [[ImageJMacros]]
- - [[StructureOfDiamond]]
+ - [[Diamond server setup|DiamondServerSetup]]
+ - [[JSON Blaster setup|JSONBlasterSetup]]
+ - [[Scope server setup|ScopeServerSetup]]
+ - [[Developer tutorial|DeveloperTutorial]]
+ - [[Developing Diamond web apps|DevelopingDiamondWebApps]]
+ - [[ImageJ macros|ImageJMacros]]
+ - [[Structure of Diamond|StructureOfDiamond]]
  - [Bundle manifest documentation](http://diamond.cs.cmu.edu/xmlns/opendiamond/bundle-1)
  - [Protocol documentation](http://diamond.cs.cmu.edu/diamond-protocol.html)
 

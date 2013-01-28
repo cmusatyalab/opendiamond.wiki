@@ -1,6 +1,8 @@
-With the JSON Blaster introduced in OpenDiamond 8, it is straightforward to integrate support for Diamond searches into a new or existing web application.  The existing [wiki:"Structure of Diamond" Diamond infrastructure] remains largely unchanged; there must still be a scope server, one or more dataretrievers, and one or more diamondds.  (Of course, the scope server and/or dataretriever components may be integrated into your web application.)  To support your web applications, you will also need to [wiki:JSONBlasterSetup configure one JSON Blaster] alongside your Diamond servers; its job is to present your cluster of Diamond servers as a web service.  Your web application will be responsible for the user interface allowing users to construct searches and view search results.
+# Developing Diamond web apps
 
-An example web application is available in the `webapp` directory of the [git://diamond.cs.cmu.edu/diamond-example.git diamond-example] Git repository.
+With the JSON Blaster introduced in OpenDiamond 8, it is straightforward to integrate support for Diamond searches into a new or existing web application.  The existing [[Diamond infrastructure|StructureOfDiamond]] remains largely unchanged; there must still be a scope server, one or more dataretrievers, and one or more diamondds.  (Of course, the scope server and/or dataretriever components may be integrated into your web application.)  To support your web applications, you will also need to [[configure one JSON Blaster|JSONBlasterSetup]] alongside your Diamond servers; its job is to present your cluster of Diamond servers as a web service.  Your web application will be responsible for the user interface allowing users to construct searches and view search results.
+
+An example web application is available in the `webapp` directory of the [diamond-example](https://github.com/cmusatyalab/diamond-example) Git repository.
 
 # Protocol flow
 
@@ -38,10 +40,12 @@ Web applications written in Python can use the OpenDiamond library to determine 
 
 # Well-known JSON Blaster endpoints
 
- `/`::
-  The root URL of the JSON Blaster.  Search requests should be POSTed here.
- `/blob`::
-  If the web application is unable to provide its filters and blob arguments via resolvable URLs, they should be POSTed here.
+<dl>
+<dt><tt>/</tt>
+<dd>The root URL of the JSON Blaster.  Search requests should be POSTed here.
+<dt><tt>/blob</tt>
+<dd>If the web application is unable to provide its filters and blob arguments via resolvable URLs, they should be POSTed here.
+</dl>
 
 **All other endpoints should be obtained from JSON Blaster responses.**
 
