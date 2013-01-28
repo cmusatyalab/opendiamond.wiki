@@ -1,1 +1,0 @@
-For scopeserver installation instructions, go [ScopeServerSetup here].
