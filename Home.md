@@ -9,6 +9,7 @@
  - [[Developing Diamond web apps|DevelopingDiamondWebApps]]
  - [[ImageJ macros|ImageJMacros]]
  - [[Structure of Diamond|StructureOfDiamond]]
+ - [[Attribute names and suffixes|http://diamond.cs.cmu.edu/diamond-protocol.html#rfc.appendix.Appendix%20B]]
  - [Bundle manifest documentation](http://diamond.cs.cmu.edu/xmlns/opendiamond/bundle-1)
  - [Protocol documentation](http://diamond.cs.cmu.edu/diamond-protocol.html)
 
