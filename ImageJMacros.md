@@ -49,4 +49,11 @@ This is a minimal example in JavaScript:
 	
     // write out area as result
     IJ.run("Diamond Filter", "expr=" + (w * h));
-	
+
+# Creating a Predicate
+
+To use the ImageJ macro in HyperFind, it must be bundled into a predicate:
+
+    diamond-bundle-imagej -o output.pred -n "Predicate display name" macro.txt [supporting-files...]
+
+The `.pred` file can then be installed into a HyperFind predicate directory or dragged into the HyperFind window.
