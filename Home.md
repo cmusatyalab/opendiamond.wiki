@@ -24,7 +24,7 @@
 ## ImageJ support
  - [ImageJFind](https://github.com/cmusatyalab/imagejfind)
  - [Some ImageJ macros](https://github.com/cmusatyalab/imagej-macros)
- - [Some ImageJ plugins](https://github.com/cmusatyalab/texture-imagej)
+ - [Prototype texture plugins](https://github.com/cmusatyalab/texture-imagej)
 
 ## MATLAB support
  - [MATLABFind](https://github.com/cmusatyalab/matlabfind)
