@@ -4,7 +4,7 @@
 1. [Install and configure Django](http://docs.djangoproject.com/en/1.3/topics/install/) 1.3 or above.
 
 1. Install opendiamond.
-  - If installing from source, you will need the Python Imaging Library, python-dateutil, simplejson, and M2Crypto.
+  - If installing from source, you will need the Python Imaging Library, python-dateutil, simplejson, and M2Crypto.  If installing from Git, you will additionally need xml2rfc 2.x.
   - If installing from RPM, you will need the opendiamond-scopeserver package.
 
 1. Start a new Django project:
