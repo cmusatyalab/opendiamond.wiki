@@ -4,7 +4,7 @@
 1. Install and start [Redis](http://redis.io/)
 
 1. Install opendiamond
-  - If installing from source, you will need the Python Imaging Library, python-dateutil, redis-py, simplejson, M2Crypto, PycURL, and python-paste.
+  - If installing from source, you will need the Python Imaging Library, python-dateutil, redis-py, simplejson, M2Crypto, PycURL, python-paste, and xml2rfc.
   - If installing from RPM, you will need the opendiamond-server and opendiamond-scopeserver packages.
 
 1. Create the directory ~/.diamond
