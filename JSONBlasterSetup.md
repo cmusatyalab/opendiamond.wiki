@@ -1,4 +1,3 @@
-# JSONBlasterSetup
 # Setting up a JSON Blaster
 
 1. Install opendiamond.

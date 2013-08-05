@@ -1,5 +1,3 @@
-# StructureOfDiamond
-
 # Terminology
 <dl>
 <dt>searchlet

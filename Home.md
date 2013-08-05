@@ -1,5 +1,3 @@
-# Home
-
 # OpenDiamond documentation
 
  - [[Diamond server setup|DiamondServerSetup]]

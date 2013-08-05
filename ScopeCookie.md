@@ -1,5 +1,3 @@
-# ScopeCookie
-
 OpenDiamond uses scope cookies to define what objects are going to be searched. The scope cookie contains one or more URLs which diamondd uses to contact a dataretriever which returns a list of objects. Each object in this list is again identified by a URL which is used to retrieve the object before it is passed to a searchlet.
 
 To control access to both diamondd and searched objects a cookie is only accepted when it

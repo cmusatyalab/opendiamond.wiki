@@ -1,6 +1,3 @@
-# DevelopingDiamondWebApps
-# Developing Diamond web applications
-
 With the JSON Blaster introduced in OpenDiamond 8, it is straightforward to integrate support for Diamond searches into a new or existing web application.  The existing [[Diamond infrastructure|StructureOfDiamond]] remains largely unchanged; there must still be a scope server, one or more dataretrievers, and one or more diamondds.  (Of course, the scope server and/or dataretriever components may be integrated into your web application.)  To support your web applications, you will also need to [[configure one JSON Blaster|JSONBlasterSetup]] alongside your Diamond servers; its job is to present your cluster of Diamond servers as a web service.  Your web application will be responsible for the user interface allowing users to construct searches and view search results.
 
 An example web application is available in the `webapp` directory of the [diamond-example](https://github.com/cmusatyalab/diamond-example) Git repository.

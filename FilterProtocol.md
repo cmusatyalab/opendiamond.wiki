@@ -1,6 +1,3 @@
-# FilterProtocol
-# Filter protocol
-
 Simple protocol based on stdin and stdout.  Filter executable will execute against objects passed into stdin after an initialization phase.  The filter requests/pulls objects and does not manage its own queue.  In addition, it must be initialized.
 
 Shutdown just means closing `stdin` and `stdout`.  The filter should exit when its stdin is closed, but in case it does not, `diamondd` will send it SIGKILL (if cgroups are configured).  `stderr` receives no special processing and may be used for printing debug messages to `diamondd`'s terminal.
