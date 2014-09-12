@@ -1,12 +1,21 @@
 # Setting up a Diamond server
 
-1. Install and start [Redis](http://redis.io/)
+1. Install and start [Redis](http://redis.io/). Tested on Redis 2.8.12.
 
 1. Install opendiamond
   - If installing from source, you will need the Python Imaging Library, python-dateutil, redis-py, simplejson, M2Crypto, PycURL, and python-paste.  If installing from Git, you will additionally need xml2rfc 2.x.
+
+    ```Bash
+    aclocal
+    autoconf
+    automake --add-missing
+    ./configure --prefix=/path/to/prefix
+    make install
+    ```
+
   - If installing from RPM, you will need the opendiamond-server and opendiamond-scopeserver packages.
 
-1. Create the directory ~/.diamond
+1. Create the directory `~/.diamond`
 
 1. If you have a [[scope server|ScopeServerSetup]], copy the cookie signing public keys to ~/.diamond/CERTS. This file contains public keys of signers we want to accept a [[scope cookie|ScopeCookie]] from.
    - If this is your first Diamond server and do not want to set up a scope server yet, you should generate a self-signed certificate to make it possible to sign your own scope cookies.
