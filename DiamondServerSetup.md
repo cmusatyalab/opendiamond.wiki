@@ -1,6 +1,6 @@
 # Setting up a Diamond server
 
-1. Install and start [Redis](http://redis.io/). Tested on Redis 2.8.12.
+1. Install and start [Redis](http://redis.io/)
 
 1. Install opendiamond
   - If installing from source, you will need the Python Imaging Library, python-dateutil, redis-py, simplejson, M2Crypto, PycURL, and python-paste.  If installing from Git, you will additionally need xml2rfc 2.x.
