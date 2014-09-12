@@ -4,16 +4,6 @@
 
 1. Install opendiamond
   - If installing from source, you will need the Python Imaging Library, python-dateutil, redis-py, simplejson, M2Crypto, PycURL, and python-paste.  If installing from Git, you will additionally need xml2rfc 2.x.
-
-    ```Bash
-    aclocal
-    autoconf
-    autoheader
-    automake --add-missing
-    ./configure --prefix=/path/to/prefix
-    make install
-    ```
-
   - If installing from RPM, you will need the opendiamond-server and opendiamond-scopeserver packages.
 
 1. Create the directory `~/.diamond`
