@@ -8,6 +8,7 @@
     ```Bash
     aclocal
     autoconf
+    autoheader
     automake --add-missing
     ./configure --prefix=/path/to/prefix
     make install
