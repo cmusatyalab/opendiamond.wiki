@@ -91,7 +91,7 @@ it is done processing the current object.  Future attribute requests will refer 
 		stdout.<string>(d as string)
 	
 	stdout.<binary>(byte b[])
-		[length(b) as string) stdout.<blank> [b[]] stdout.<blank>
+		[length(b) as string] stdout.<blank> [b[]] stdout.<blank>
 	
 	stdout.<tag>(string s)
 		[s] stdout.<blank>
