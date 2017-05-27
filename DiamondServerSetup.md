@@ -36,7 +36,7 @@
         dataretriever -d
         diamondd
 1. Now we can create a scope cookie that when passed to the client will allow diamondd to retrieve the list of objects.
- This is very dependent on which dataretriever backend is used. The 'classic' diamond_store backend reads a file in INDEXDIR that lists path names relative to DATAROOT. The filename if this index file should start with GIDIDX and is followed by 16 (hexadecimal) characters. By default, the dataretriever returns this list of objects when accessed by diamondd as `http://localhost:5873/collection/XXXXXXXXXXXXXXXX`, where the X's match the GIDIDX filename.
+ This is very dependent on which dataretriever backend is used. The 'classic' diamond_store backend reads a file in INDEXDIR that lists path names relative to DATAROOT. The filename of this index file should start with GIDIDX and is followed by 16 (hexadecimal) characters. By default, the dataretriever returns this list of objects when accessed by diamondd as `http://localhost:5873/collection/XXXXXXXXXXXXXXXX`, where the X's match the GIDIDX filename.
 
  A cookie that does not expire for about 3 years which accesses files listed in index file `INDEXDIR/GIDIDX0000000000000000`, would be generated as follows:
 
