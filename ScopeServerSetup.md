@@ -1,6 +1,6 @@
 # Setting up a Diamond scope server
 
-1. [Install and configure Django](http://docs.djangoproject.com/en/1.3/topics/install/) 1.3 or above.
+1. [Install and configure Django](http://docs.djangoproject.com/en/1.3/topics/install/) 1.3. **Note: the following instructions may not work for newer versions, e.g., Django 1.11.)**
 
 1. Install opendiamond.
   - If installing from source, you will need the Python Imaging Library, python-dateutil, simplejson, and M2Crypto.  If installing from Git, you will additionally need xml2rfc 2.x.
@@ -19,6 +19,18 @@
 
 1. Configure the project by editing `scopeserver/settings.py`:
   - Modify `ADMINS`, `DATABASES`, `TIME_ZONE`, and `STATIC_ROOT` to taste.
+```
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',  # Add 'postgresql_psycopg2', 'postgresql', 'mysql', 'sqlite3' or 'oracle'.
+        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),  # Or path to database file if using sqlite3.
+        'USER': '',  # Not used with sqlite3.
+        'PASSWORD': '',  # Not used with sqlite3.
+        'HOST': '',  # Set to empty string for localhost. Not used with sqlite3.
+        'PORT': '',  # Set to empty string for default. Not used with sqlite3.
+    }
+}
+```
   - Follow the instructions in `INSTALLED_APPS` to enable the admin.
   - Add the desired scopeserver apps to `INSTALLED_APPS`:
 
@@ -108,3 +120,15 @@
   Navigate to `http://localhost:8000/admin/` to configure user accounts, permissions, Gatekeeper collections, and diamondd servers for Gatekeeper collections.
 
 1. For a production site, [configure your web server](http://code.djangoproject.com/wiki/ServerArrangements) to serve the scopeserver project.  Ensure that the directory specified by `STATIC_ROOT` is served from the URL specified in `STATIC_URL`.
+
+## Troubleshooting
+
+1. `TemplateDoesNotExist at /admin/`
+
+Add the template directories of `admin` and `admindocs` to `TEMPLATE_DIRS`.
+```
+TEMPLATE_DIRS = (
+    '/usr/local/django/contrib/admin/templates',
+    '/usr/local/django/contrib/admindocs/templates',
+)
+```
