@@ -57,7 +57,7 @@ DATABASES = {
             # Path to scope cookie signing key
             SCOPE_KEY_FILE = '/path/to/scopeserver-directory/key.pem'
             # Lifetime of generated scope cookies, in seconds
-            SCOPE_COOKIE_EXPIRES = 86400
+            SCOPE_COOKIE_EXPIRATION = 86400
 
             ## gatekeeper settings
             #GATEKEEPER_BLASTER = 'http://root.url.of.JSON.blaster/'
