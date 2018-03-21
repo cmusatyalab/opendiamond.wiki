@@ -1,6 +1,6 @@
 # Setting up a Diamond scope server
 
-1. [Install and configure Django](http://docs.djangoproject.com/en/1.3/topics/install/) 1.3. **Note: the following instructions may not work for newer versions, e.g., Django 1.11.)**
+1. [Install and configure Django](https://django.readthedocs.io/en/1.3.X/) 1.3.7 . **Note: the following instructions may not work for newer versions, e.g., Django 1.11.)**
 
 1. Install opendiamond.
   - If installing from source, you will need the Python Imaging Library, python-dateutil, simplejson, and M2Crypto.  If installing from Git, you will additionally need xml2rfc 2.x.
