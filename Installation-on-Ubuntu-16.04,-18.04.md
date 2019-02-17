@@ -40,22 +40,15 @@ sudo ldconfig
 ## Install Python Dependencies
 **You can skip this step if you are only running client applications.**
 
-**The requirement file contains dependencies for ALL Diamond components and is thus long. You probably don't need all of them depending on your use case.**
+**The requirement file contains dependencies for ALL Diamond components -- diamondd, dataretriever, scopeserver -- and is thus long. You probably don't need all of them depending on your use case.**
 ```bash
 pip install -r requirements.txt
 ```
 
 # Build OpenDiamond Java Client Library
-It provides Java interfaces to communicate with Diamond servers in the OpenDiamond protocol.
-It is needed for all Java-based client applications.
 
-Build from source:
-```bash
-# Pre-requisite: jdk and ant
-wget http://diamond.cs.cmu.edu/packages/source/opendiamond/opendiamond-java-8.0.1.tar.gz
-tar zxf opendiamond-java-8.0.1.tar.gz
-cd opendiamond-java-8.0.1
-ant build
-``` 
+Follow the steps at [cmusatyalab/opendiamond-java](https://github.com/cmusatyalab/opendiamond-java)
 
 # Install HyperFind
+
+Follow the steps at [cmusatyalab/hyperfind](https://github.com/cmusatyalab/hyperfind)
